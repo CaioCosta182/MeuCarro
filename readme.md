@@ -18,9 +18,9 @@ Hilt (Android, Compiler)
 
 Kotlin Coroutines
 
-[ ] T1.3: Criar a estrutura de pacotes (pastas) para a arquitetura MVVM: data, data.local (para Room), di (para Hilt), domain, ui, ui.screens, ui.theme.
+[ X ] T1.3: Criar a estrutura de pacotes (pastas) para a arquitetura MVVM: data, data.local (para Room), di (para Hilt), domain, ui, ui.screens, ui.theme.
 
-[ ] T1.4: Definir as entidades (Entities) do Room:
+[ X ] T1.4: Definir as entidades (Entities) do Room:
 
 VehicleEntity (id, nome, marca, ano, hodometro)
 
