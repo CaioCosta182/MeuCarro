@@ -130,3 +130,213 @@ Injeção de Dependência: Hilt (Dagger) para gerenciar o ciclo de vida das depe
 Navegação: Navigation Compose para gerenciar a navegação entre as telas de forma integrada.
 
 Componentes de Ciclo de Vida: ViewModel Compose para manter o estado da UI de forma consciente do ciclo de vida.
+
+
+Diagramas de Arquitetura - App Monitor de Veículos
+
+Este documento contém os principais diagramas que representam a arquitetura e a estrutura de dados do aplicativo "Meu Carro".
+
+1. Diagrama de Classes UML
+
+Este diagrama ilustra as principais classes do projeto e como elas se relacionam dentro da arquitetura MVVM (Model-View-ViewModel). Ele mostra como a UI, os ViewModels, o Repositório e a camada de dados (Room) se comunicam.
+
+Legenda:
+
++ representa um membro público (public)
+
+- representa um membro privado (private)
+
+<<...>> representa um estereótipo (ex: <<Interface>>, <<Entity>>)
+
+A seta -----> indica uma dependência (uma classe usa a outra).
+
+A seta com ponta vazia ───▷ indica herança ou implementação.
+
+A linha com losango ───<> indica agregação/composição.
+
+classDiagram
+direction LR
+
+    class VehicleListScreen {
+        + VehicleListViewModel
+        + onNavigateToAddVehicle()
+    }
+
+    class AddVehicleScreen {
+        + AddVehicleViewModel
+        + onSaveVehicle()
+    }
+
+    class VehicleListViewModel {
+        - mainRepository: MainRepository
+        + vehicles: StateFlow~List~VehicleEntity~~
+        + getAllVehicles()
+    }
+
+    class AddVehicleViewModel {
+        - mainRepository: MainRepository
+        + saveVehicle(vehicle: VehicleEntity)
+    }
+
+    class MainRepository {
+        - vehicleDao: VehicleDao
+        - partDao: PartDao
+        - maintenanceDao: MaintenanceDao
+        - fuelLogDao: FuelLogDao
+        + insertVehicle(vehicle)
+        + getAllVehicles(): Flow~List~
+    }
+
+    class AppDatabase {
+        <<RoomDatabase>>
+        + vehicleDao(): VehicleDao
+        + partDao(): PartDao
+        + maintenanceDao(): MaintenanceDao
+        + fuelLogDao(): FuelLogDao
+    }
+
+    class VehicleDao {
+        <<Interface>>
+        + insert(vehicle)
+        + getAllVehicles()
+    }
+
+    class PartDao {
+        <<Interface>>
+    }
+    class MaintenanceDao {
+        <<Interface>>
+    }
+    class FuelLogDao {
+        <<Interface>>
+    }
+
+    class VehicleEntity {
+        <<Entity>>
+        + id: Long
+        + nome: String
+        + marca: String
+    }
+    class PartEntity {
+        <<Entity>>
+        + id: Long
+        + vehicleId: Long
+        + nome: String
+    }
+
+    VehicleListScreen --> VehicleListViewModel
+    AddVehicleScreen --> AddVehicleViewModel
+    VehicleListViewModel --> MainRepository
+    AddVehicleViewModel --> MainRepository
+    MainRepository --> VehicleDao
+    MainRepository --> PartDao
+    MainRepository --> MaintenanceDao
+    MainRepository --> FuelLogDao
+
+    AppDatabase o-- VehicleDao
+    AppDatabase o-- PartDao
+    AppDatabase o-- MaintenanceDao
+    AppDatabase o-- FuelLogDao
+
+    VehicleDao ..> VehicleEntity
+    PartDao ..> PartEntity
+
+
+Fluxo de Dados: A Screen (UI) observa os dados do ViewModel. O ViewModel solicita os dados ao Repository. O Repository usa os DAOs para acessar o banco. O AppDatabase provê as instâncias dos DAOs.
+
+2. Diagrama de Entidade-Relacionamento (ER)
+
+Este diagrama foca exclusivamente na estrutura do banco de dados. Ele mostra as tabelas (nossas Entidades), suas colunas e como elas se relacionam através de chaves primárias (PK) e estrangeiras (FK). A notação "pé de galinha" (-||--|{) representa a relação "um para muitos".
+
+erDiagram
+vehicles {
+Long id PK "Chave Primária"
+String nome
+String marca
+Int ano
+Int hodometro
+}
+
+    parts {
+        Long id PK "Chave Primária"
+        Long vehicleId FK "Chave Estrangeira"
+        String nome
+        Int vidaUtilKm
+        Int vidaUtilMeses
+        Long dataInstalacao
+        Int kmInstalacao
+    }
+
+    maintenance_log {
+        Long id PK "Chave Primária"
+        Long vehicleId FK "Chave Estrangeira"
+        String descricao
+        Long data
+        Int hodometro
+        Double custo
+    }
+
+    fuel_log {
+        Long id PK "Chave Primária"
+        Long vehicleId FK "Chave Estrangeira"
+        Long data
+        Int hodometro
+        Double litros
+        Double valor
+    }
+
+    vehicles ||--|{ parts : "possui"
+    vehicles ||--|{ maintenance_log : "possui"
+    vehicles ||--|{ fuel_log : "possui"
+
+
+Interpretação:
+
+Um vehicle pode ter muitos registros de parts.
+
+Um vehicle pode ter muitos registros em maintenance_log.
+
+Um vehicle pode ter muitos registros em fuel_log.
+
+O campo vehicleId em cada uma das outras tabelas é a chave estrangeira que cria o vínculo com o id da tabela vehicles.
+
+3. Diagrama de Componentes UML
+
+Este diagrama oferece uma visão de alto nível da arquitetura em camadas do aplicativo. Ele mostra os principais componentes lógicos e suas dependências, destacando a separação de responsabilidades.
+
+graph TD
+subgraph UI Layer [Camada de UI]
+direction LR
+A[Screens (Composables)]
+B[ViewModels]
+end
+
+    subgraph Data Layer [Camada de Dados]
+        C[MainRepository]
+    end
+
+    subgraph Persistence Layer [Camada de Persistência]
+        direction LR
+        D[AppDatabase (Room)]
+        E[DAOs]
+        F[Entities]
+    end
+
+    A -- "Observa e interage com" --> B
+    B -- "Solicita/envia dados para" --> C
+    C -- "Acessa dados via" --> E
+    D -- "Fornece" --> E
+    E -- "Manipula" --> F
+
+    style Persistence Layer fill:#f9f,stroke:#333,stroke-width:2px
+    style Data Layer fill:#ccf,stroke:#333,stroke-width:2px
+    style UI Layer fill:#cfc,stroke:#333,stroke-width:2px
+
+
+Explicação das Camadas:
+
+Camada de UI: Responsável por exibir os dados na tela e capturar as interações do usuário. É composta pelas telas (Composables) e pelos ViewModels que gerenciam o estado da UI.
+
+Camada de Dados: Atua como um intermediário. O Repository abstrai a origem dos dados, fornecendo uma API limpa para a camada de UI.
+
+Camada de Persistência: Responsável por gerenciar o armazenamento local dos dados. O Room (Database, DAOs, Entities) cuida de toda a complexidade do banco de dados SQLite.
