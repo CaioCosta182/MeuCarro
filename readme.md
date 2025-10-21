@@ -87,3 +87,46 @@ Fase 5: Dashboard e Finalização
 [ ] T5.5: Realizar testes manuais completos em todas as funcionalidades.
 
 [ ] T5.6: Revisar e refatorar o código, focando em legibilidade e performance.
+
+
+🚗 Meu Carro - App Monitor de Veículos
+
+Um aplicativo Android nativo para gerenciamento e monitoramento completo da saúde do seu veículo, construído com as tecnologias mais modernas do ecossistema Android.
+
+📝 Sobre o Projeto
+
+Meu Carro é um projeto desenvolvido para entusiastas e motoristas que desejam manter um controle detalhado sobre a saúde e o histórico de seus veículos. Com ele, é possível gerenciar múltiplos veículos, monitorar a vida útil de peças essenciais, registrar manutenções e controlar o consumo de combustível, tudo em um único lugar e com armazenamento de dados local no próprio dispositivo.
+
+O principal objetivo é criar um aplicativo robusto, reativo e de fácil utilização, seguindo as melhores práticas de desenvolvimento Android.
+
+✨ Funcionalidades Planejadas
+
+🚘 Gerenciamento de Veículos: Adicione e edite as informações de todos os seus veículos (nome, marca, ano, hodômetro).
+
+🔧 Monitoramento de Peças: Cadastre peças com vida útil em KM ou meses (ex: óleo, filtros, correias) e receba alertas quando a troca estiver próxima.
+
+🛠️ Histórico de Manutenções: Mantenha um registro completo de todos os serviços realizados, incluindo descrição, data, hodômetro e custo.
+
+⛽ Controle de Abastecimento: Registre cada abastecimento para acompanhar os gastos e calcular automaticamente a média de consumo (km/l).
+
+📊 Dashboard Inteligente: Uma tela principal com um resumo da saúde do seu veículo, exibindo o consumo médio geral e as peças que precisam de atenção.
+
+🛠️ Tecnologias e Arquitetura
+
+Este projeto foi construído utilizando uma stack 100% moderna, focada em performance, escalabilidade e manutenibilidade.
+
+Linguagem: Kotlin
+
+Interface de Usuário (UI): Jetpack Compose (Abordagem declarativa e moderna)
+
+Arquitetura: MVVM (Model-View-ViewModel)
+
+Programação Assíncrona: Kotlin Coroutines & Flow para operações reativas e sem bloqueio da thread principal.
+
+Banco de Dados: Room Persistence Library para armazenamento local robusto e seguro.
+
+Injeção de Dependência: Hilt (Dagger) para gerenciar o ciclo de vida das dependências e facilitar os testes.
+
+Navegação: Navigation Compose para gerenciar a navegação entre as telas de forma integrada.
+
+Componentes de Ciclo de Vida: ViewModel Compose para manter o estado da UI de forma consciente do ciclo de vida.
