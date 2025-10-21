@@ -1,4 +1,4 @@
-package com.example.meucarro
+package com.example.meu_carro
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp

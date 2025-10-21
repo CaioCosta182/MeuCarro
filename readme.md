@@ -30,13 +30,13 @@ MaintenanceEntity (id, vehicleId, descricao, data, hodometro, custo)
 
 FuelLogEntity (id, vehicleId, data, hodometro, litros, valor)
 
-[ ] T1.5: Criar os DAOs (Data Access Objects) para cada entidade com as funções básicas (insert, update, delete, get).
+[ X ] T1.5: Criar os DAOs (Data Access Objects) para cada entidade com as funções básicas (insert, update, delete, get).
 
-[ ] T1.6: Criar a classe AppDatabase que herda de RoomDatabase.
+[ X ] T1.6: Criar a classe AppDatabase que herda de RoomDatabase.
 
-[ ] T1.7: Configurar o Hilt: criar a classe Application, o módulo de injeção para o banco de dados e o repositório.
+[ X ] T1.7: Configurar o Hilt: criar a classe Application, o módulo de injeção para o banco de dados e o repositório.
 
-[ ] T1.8: Criar a classe MainRepository para abstrair o acesso aos DAOs.
+[ X ] T1.8: Criar a classe MainRepository para abstrair o acesso aos DAOs.
 
 Fase 2: Gerenciamento de Veículos
 
